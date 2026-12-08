@@ -333,9 +333,12 @@ class AppLogo extends StatelessWidget {
         borderRadius: BorderRadius.circular(size * 0.3),
         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 30, offset: const Offset(0, 12))],
       ),
-      child: ShaderMask(
-        shaderCallback: (r) => const LinearGradient(colors: kGradient).createShader(r),
-        child: Icon(Icons.apartment_rounded, size: size * 0.55, color: Colors.white),
+      clipBehavior: Clip.antiAlias,
+      child: Image.asset(
+        'assets/logo_kost.jpg',
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
       ),
     );
   }
