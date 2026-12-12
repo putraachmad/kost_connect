@@ -694,25 +694,28 @@ class _DetailSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Skeleton(h: 330, r: 0),
-      Padding(
-        padding: EdgeInsets.all(20),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Skeleton(w: 200, h: 26),
-          SizedBox(height: 12),
-          Skeleton(w: 140, h: 14),
-          SizedBox(height: 22),
-          Row(children: [
-            Expanded(child: Skeleton(h: 84, r: 18)),
-            SizedBox(width: 10),
-            Expanded(child: Skeleton(h: 84, r: 18)),
-            SizedBox(width: 10),
-            Expanded(child: Skeleton(h: 84, r: 18)),
+    return ListView(
+      padding: EdgeInsets.zero,
+      children: const [
+        Skeleton(h: 330, r: 0),
+        Padding(
+          padding: EdgeInsets.all(20),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Skeleton(w: 200, h: 26),
+            SizedBox(height: 12),
+            Skeleton(w: 140, h: 14),
+            SizedBox(height: 22),
+            Row(children: [
+              Expanded(child: Skeleton(h: 84, r: 18)),
+              SizedBox(width: 10),
+              Expanded(child: Skeleton(h: 84, r: 18)),
+              SizedBox(width: 10),
+              Expanded(child: Skeleton(h: 84, r: 18)),
+            ]),
           ]),
-        ]),
-      ),
-    ]);
+        ),
+      ],
+    );
   }
 }
 

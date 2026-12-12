@@ -1,0 +1,437 @@
+{
+  "project": "KostConnect",
+  "run_at": "2026-12-12T21:04:54+07:00",
+  "classification": "Exploratory/API smoke QA with manual Admin and User UI coverage",
+  "baseline": [
+    "Flutter README feature and endpoint mapping",
+    "Laravel routes/api.php",
+    "Laravel existing feature tests"
+  ],
+  "environment": {
+    "flutter_web_url": "http://localhost:59311/",
+    "api_base_url": "http://127.0.0.1:8000/api",
+    "backend": "Laravel 13.44.1 / PHP 8.4.20 / MySQL 8.0.30 (reported by backend QA note)",
+    "flutter_sdk": "Flutter 3.47.5 / Dart 3.13.4",
+    "browser": "Integrated Chromium-based browser; viewport about 946x470 CSS (screenshots 1182x587 at DPR 1.25)",
+    "test_accounts": "Seeded Admin and User accounts; credentials deliberately excluded"
+  },
+  "summary": {
+    "planned_selected_cases": 37,
+    "attempted": 37,
+    "passed": 36,
+    "failed": 0,
+    "blocked": 1,
+    "not_tested": 0,
+    "pass_rate_excluding_blocked": 100.0,
+    "execution_coverage": "37/37 selected cases attempted; one post-fix detail-loading regression retest remains blocked",
+    "feature_coverage": "Not calculated: no approved discovery feature/requirement inventory supplied."
+  },
+  "cases": [
+    {
+      "id": "ENV-001",
+      "module": "Environment",
+      "scenario": "Laravel health endpoint responds",
+      "expected": "HTTP 200 from /up",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "WEB-001",
+      "module": "Flutter Web",
+      "scenario": "Open the app and render the initial screen",
+      "expected": "Splash/login is visibly rendered",
+      "actual": "The supplied URL rendered the Flutter app; Admin and User screens were navigable",
+      "status": "PASS",
+      "evidence": "EVID-WEB-001"
+    },
+    {
+      "id": "UI-ADMIN-001",
+      "module": "Flutter UI / Admin authentication",
+      "scenario": "Log in through the UI as Admin",
+      "expected": "Admin login succeeds and opens the Admin dashboard",
+      "actual": "Admin dashboard opened after login",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "UI-ADMIN-002",
+      "module": "Flutter UI / Admin dashboard",
+      "scenario": "Render the Admin dashboard",
+      "expected": "Admin identity, summary cards, quick action, and navigation are visible",
+      "actual": "Admin dashboard and navigation rendered",
+      "status": "PASS",
+      "evidence": "EVID-ADMIN-DASH"
+    },
+    {
+      "id": "UI-ADMIN-003",
+      "module": "Flutter UI / Catalog",
+      "scenario": "Open the Admin category and room-type screen",
+      "expected": "Category and type screen content is visible",
+      "actual": "Category and type screen rendered",
+      "status": "PASS",
+      "evidence": "EVID-ADMIN-CATEGORY"
+    },
+    {
+      "id": "UI-ADMIN-004",
+      "module": "Flutter UI / Rooms",
+      "scenario": "Open the Admin room list",
+      "expected": "Room records are visible",
+      "actual": "Room list rendered with room records",
+      "status": "PASS",
+      "evidence": "EVID-ADMIN-ROOM-LIST"
+    },
+    {
+      "id": "UI-ADMIN-005",
+      "module": "Flutter UI / Room form",
+      "scenario": "Submit the Admin room form with required fields empty",
+      "expected": "Required-field validation appears and no room is created",
+      "actual": "Validation appeared; no write request was submitted",
+      "status": "PASS",
+      "evidence": "EVID-ADMIN-ROOM-VALIDATION"
+    },
+    {
+      "id": "UI-ADMIN-006",
+      "module": "Flutter UI / Incoming bookings",
+      "scenario": "Open the Admin incoming-bookings screen",
+      "expected": "Pending-booking list or an explicit empty state is shown",
+      "actual": "Empty state displayed: no pending bookings",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "UI-USER-001",
+      "module": "Flutter UI / User authentication",
+      "scenario": "Log in through the UI as User",
+      "expected": "User login succeeds and opens the User dashboard",
+      "actual": "User dashboard opened after login",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "UI-USER-002",
+      "module": "Flutter UI / User dashboard",
+      "scenario": "Render the User dashboard",
+      "expected": "User identity, dashboard content, and navigation are visible",
+      "actual": "User dashboard and navigation rendered",
+      "status": "PASS",
+      "evidence": "EVID-USER-DASH"
+    },
+    {
+      "id": "UI-USER-003",
+      "module": "Flutter UI / Room search",
+      "scenario": "Search the room list for existing room A1",
+      "expected": "Only matching room A1 is shown",
+      "actual": "One matching room, A1, was shown",
+      "status": "PASS",
+      "evidence": "EVID-USER-ROOM-LIST"
+    },
+    {
+      "id": "UI-USER-004",
+      "module": "Flutter UI / Room detail",
+      "scenario": "Open room A1 details",
+      "expected": "Room photo, availability, price, category/type, description, and facilities are visible",
+      "actual": "Room A1 detail and its photo and facilities rendered",
+      "status": "PASS",
+      "evidence": "EVID-USER-ROOM-DETAIL"
+    },
+    {
+      "id": "UI-DETAIL-LOAD-001",
+      "module": "Flutter UI / Detail loading layout",
+      "scenario": "Verify the detail loading skeleton at a 946x470 CSS viewport",
+      "expected": "The loading skeleton fits or scrolls without a RenderFlex overflow",
+      "actual": "A 62-pixel overflow was reproduced before the final ListView source change; the supplied running page did not reflect the final source for a post-fix retest",
+      "status": "BLOCKED",
+      "evidence": null
+    },
+    {
+      "id": "AUTH-001",
+      "module": "Authentication / Admin",
+      "scenario": "Login with seeded Admin test account",
+      "expected": "HTTP 200; token and Admin identity returned",
+      "actual": "HTTP 200; role admin",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "AUTH-002",
+      "module": "Authentication / User",
+      "scenario": "Login with seeded User test account",
+      "expected": "HTTP 200; token and User identity returned",
+      "actual": "HTTP 200; role user",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "AUTH-003",
+      "module": "Authentication",
+      "scenario": "Login with incorrect password",
+      "expected": "HTTP 401",
+      "actual": "HTTP 401",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "AUTH-004",
+      "module": "Authentication",
+      "scenario": "Submit login without required fields",
+      "expected": "HTTP 422 validation response",
+      "actual": "HTTP 422",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "AUTH-005",
+      "module": "Authentication / Admin",
+      "scenario": "GET /me with Admin token",
+      "expected": "HTTP 200; authenticated profile returned",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "AUTH-006",
+      "module": "Authentication / User",
+      "scenario": "GET /me with User token",
+      "expected": "HTTP 200; authenticated profile returned",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "DASH-001",
+      "module": "Dashboard / Admin",
+      "scenario": "GET /dashboard as Admin",
+      "expected": "HTTP 200; role-scoped dashboard response",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "DASH-002",
+      "module": "Dashboard / User",
+      "scenario": "GET /dashboard as User",
+      "expected": "HTTP 200; role-scoped dashboard response",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "CAT-001",
+      "module": "Catalog / Admin",
+      "scenario": "GET /kategori as Admin",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "CAT-002",
+      "module": "Catalog / User",
+      "scenario": "GET /kategori as User",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "FAC-001",
+      "module": "Facilities / Admin",
+      "scenario": "GET /fasilitas as Admin",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "FAC-002",
+      "module": "Facilities / User",
+      "scenario": "GET /fasilitas as User",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "ROOM-001",
+      "module": "Rooms / Admin",
+      "scenario": "GET /kamar as Admin",
+      "expected": "HTTP 200; rooms restricted to Admin-owned kos",
+      "actual": "HTTP 200; 6 room records returned",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "ROOM-002",
+      "module": "Rooms / User",
+      "scenario": "GET /kamar as User",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "ROOM-003",
+      "module": "Room detail",
+      "scenario": "GET detail for an available room",
+      "expected": "HTTP 200 with photo and facility relations",
+      "actual": "HTTP 200; photo and facilities included",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "ROOM-004",
+      "module": "Room search",
+      "scenario": "Search using an existing room identifier",
+      "expected": "Matching room appears in results",
+      "actual": "Matching room returned",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "ROOM-005",
+      "module": "Room filter",
+      "scenario": "Apply minimum-price filter",
+      "expected": "Every returned room meets the requested minimum",
+      "actual": "All returned prices meet filter constraint",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "ROOM-006",
+      "module": "Room filter",
+      "scenario": "Apply category filter",
+      "expected": "Every returned room belongs to requested category",
+      "actual": "All returned rooms match category constraint",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "HIST-001",
+      "module": "Booking history / Admin",
+      "scenario": "GET /pemesanan as Admin",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "HIST-002",
+      "module": "Booking history / User",
+      "scenario": "GET /pemesanan as User",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "ROLE-001",
+      "module": "Role access / Admin",
+      "scenario": "GET /kos-saya as Admin",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "ROLE-002",
+      "module": "Role access / User",
+      "scenario": "GET /kos-saya as User",
+      "expected": "HTTP 403",
+      "actual": "HTTP 403",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "SEC-001",
+      "module": "Authentication enforcement",
+      "scenario": "GET /dashboard without token",
+      "expected": "HTTP 401",
+      "actual": "HTTP 401",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "id": "MEDIA-001",
+      "module": "Media integration / Web",
+      "scenario": "Fetch an existing room photo cross-origin from Flutter Web origin",
+      "expected": "Image request succeeds with image/jpeg response and browser CORS allows read",
+      "actual": "HTTP 200; image/jpeg; fetch completed from browser",
+      "status": "PASS",
+      "evidence": null
+    }
+  ],
+  "automated_suites": [
+    {
+      "suite": "Laravel php artisan test",
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "assertions": 23,
+      "status": "PASS"
+    },
+    {
+      "suite": "Flutter flutter test",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "PASS"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EVID-WEB-001",
+      "file": "screenshots/TC-USER-DASHBOARD-PASS.png",
+      "description": "User dashboard rendered from the URL supplied for UI verification."
+    },
+    {
+      "id": "EVID-ADMIN-DASH",
+      "file": "screenshots/TC-ADMIN-DASHBOARD-PASS.png",
+      "description": "Admin dashboard rendered after successful UI login."
+    },
+    {
+      "id": "EVID-ADMIN-CATEGORY",
+      "file": "screenshots/TC-ADMIN-CATEGORY-PASS.png",
+      "description": "Admin category and room-type screen."
+    },
+    {
+      "id": "EVID-ADMIN-ROOM-LIST",
+      "file": "screenshots/TC-ADMIN-ROOM-LIST-PASS.png",
+      "description": "Admin room list."
+    },
+    {
+      "id": "EVID-ADMIN-ROOM-VALIDATION",
+      "file": "screenshots/TC-ADMIN-ROOM-FORM-VALIDATION-PASS.png",
+      "description": "Room form required-field validation without saving data."
+    },
+    {
+      "id": "EVID-USER-DASH",
+      "file": "screenshots/TC-USER-DASHBOARD-PASS.png",
+      "description": "User dashboard rendered after successful UI login."
+    },
+    {
+      "id": "EVID-USER-ROOM-LIST",
+      "file": "screenshots/TC-USER-ROOM-LIST-PASS.png",
+      "description": "User room list and matching room search result."
+    },
+    {
+      "id": "EVID-USER-ROOM-DETAIL",
+      "file": "screenshots/TC-USER-ROOM-DETAIL-PASS.png",
+      "description": "Room A1 detail with image, price, availability, and facilities."
+    }
+  ],
+  "limitations": [
+    "No approved discovery/requirement documents beyond README and source route inventory were available.",
+    "The detail-loading overflow was observed before the final ListView source change; the supplied running debug session could not be refreshed to confirm the final runtime behavior.",
+    "Booking submission, Admin decisions, CRUD, room status changes, photo deletion, logout, and notification listing were excluded because they write data or mark notifications as read.",
+    "No approved discovery/requirement inventory was available, so feature coverage was not calculated."
+  ],
+  "findings": [
+    {
+      "id": "UI-BUG-001",
+      "type": "Flutter Web detail loading layout",
+      "status": "Source fix applied; runtime retest pending",
+      "description": "At a 946x470 CSS viewport, the detail loading skeleton overflowed by 62 pixels. The fixed-height Column skeleton was changed to a ListView. Flutter analyze, widget tests, and a release Web build pass; a post-fix UI retest still requires refreshing the running debug app."
+    }
+  ]
+}

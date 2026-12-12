@@ -1,0 +1,18 @@
+{
+  "confirmed_bugs": [
+    {
+      "id": "UI-BUG-001",
+      "type": "Flutter Web detail loading layout",
+      "status": "Fix applied in source; runtime verification pending",
+      "description": "At a 946x470 CSS viewport, the detail loading skeleton overflowed by 62 pixels while room detail data was loading. The fixed-height Column skeleton was replaced with a scrollable ListView. Flutter analyze, widget tests, and a release Web build pass; the running browser session was not refreshed to verify the final change."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "UI-VERIFY-001",
+      "type": "Runtime verification gap",
+      "status": "BLOCKED",
+      "description": "Reopen or hot-restart the supplied Flutter debug session after the source change, then repeat room-detail navigation at a 946x470 CSS viewport to confirm the loading skeleton no longer overflows."
+    }
+  ]
+}
